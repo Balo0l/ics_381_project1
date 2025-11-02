@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.horse_race_database_system.AdminDashboardController"
+            fx:id="root"
+            prefWidth="980.0" prefHeight="640.0">
+
+    <!-- ========== TOP: Title + Role + Logout ========== -->
+    <top>
+        <HBox spacing="16.0" alignment="CENTER_LEFT" style="-fx-background-color: #f6f6f6;">
+            <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+
+            <Label text="Horse Race Database System — Admin">
+                <font><Font size="20"/></font>
+            </Label>
+            <Pane HBox.hgrow="ALWAYS"/>  <!-- spacer -->
+            <Label text="DB: Connected" textFill="#2e7d32" fx:id="dbStatusLabel"/>
+            <Button text="Logout" onAction="#logout" />
+        </HBox>
+    </top>
+
+    <!-- ========== LEFT: Navigation buttons ========== -->
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #fafafa;" prefWidth="240">
+            <padding><Insets top="16" right="12" bottom="16" left="12"/></padding>
+
+            <Label text="Admin Actions">
+                <font><Font size="16"/></font>
+            </Label>
+
+            <Button text="Add Race + Results"
+                    fx:id="addRaceBtn"
+                    onAction="#openAddRace"
+                    maxWidth="Infinity"/>
+
+            <Button text="Delete Owner (Cascade)"
+                    fx:id="deleteOwnerBtn"
+                    onAction="#openDeleteOwner"
+                    maxWidth="Infinity"/>
+
+            <Button text="Move Horse to Stable"
+                    fx:id="moveHorseBtn"
+                    onAction="#openMoveHorse"
+                    maxWidth="Infinity"/>
+
+            <Button text="Approve Trainer to Stable"
+                    fx:id="approveTrainerBtn"
+                    onAction="#openApproveTrainer"
+                    maxWidth="Infinity"/>
+
+            <!-- Optional quick lookups (disable or remove if not used) -->
+            <!--
+            <Separator/>
+            <Label text="Quick Lookups"/>
+            <Button text="Horses"   maxWidth="Infinity"/>
+            <Button text="Owners"   maxWidth="Infinity"/>
+            <Button text="Stables"  maxWidth="Infinity"/>
+            <Button text="Trainers" maxWidth="Infinity"/>
+            -->
+        </VBox>
+    </left>
+
+    <!-- ========== CENTER: Swappable content area ========== -->
+    <center>
+        <!-- AdminDashboardController will replace this content with child pages using root.setCenter(...) -->
+        <StackPane fx:id="centerContent">
+            <Label text="Select an action on the left to begin." textFill="#777777">
+                <font><Font size="14"/></font>
+            </Label>
+        </StackPane>
+    </center>
+
+    <!-- ========== BOTTOM: Status bar ========== -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #f6f6f6;">
+            <padding><Insets top="6" right="12" bottom="6" left="12"/></padding>
+            <Label text="Status:"/>
+            <Label fx:id="statusLabel" text="Ready." />
+        </HBox>
+    </bottom>
+
+</BorderPane>

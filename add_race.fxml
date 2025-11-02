@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.horse_race_database_system.AddRaceController"
+      spacing="12" prefWidth="900" prefHeight="600">
+
+    <!-- Header -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Add Race + Results">
+            <font><Font size="18"/></font>
+        </Label>
+    </HBox>
+
+    <!-- Form -->
+    <GridPane hgap="10" vgap="10">
+        <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+        <columnConstraints>
+            <ColumnConstraints minWidth="120" prefWidth="160"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Race Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="raceNameField" promptText="e.g., Autumn Derby"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Track:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="trackCombo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Date:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="raceDatePicker" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Time:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="raceTimeField" promptText="HH:mm"
+                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- Results Toolbar -->
+    <HBox spacing="8">
+        <Button text="Add Result Row"   onAction="#onAddResultRow"/>
+        <Button text="Remove Selected"  onAction="#onRemoveSelectedRow"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button text="Save Race"        onAction="#onSaveRace" defaultButton="true"/>
+    </HBox>
+
+    <!-- Results Table -->
+    <TableView fx:id="resultsTable" prefHeight="400" VBox.vgrow="ALWAYS" editable="true">
+        <columns>
+            <TableColumn fx:id="horseCol"    text="Horse"/>
+            <TableColumn fx:id="positionCol" text="Finish Position"/>
+            <TableColumn fx:id="prizeCol"    text="Prize"/>
+        </columns>
+        <placeholder>
+            <Label text="Add rows for each participating horse."/>
+        </placeholder>
+    </TableView>
+
+    <!-- Status -->
+    <Label fx:id="statusLabel" textFill="#777777" text="Ready."/>
+</VBox>
