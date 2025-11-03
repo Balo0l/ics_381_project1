@@ -7,7 +7,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="org.example.horse_race_database_system.AdminDashboardController"
+            fx:controller="org.example.horse_race_database_system.GuestDashboardController"
             fx:id="root"
             prefWidth="980.0" prefHeight="640.0">
 
@@ -16,7 +16,7 @@
         <HBox spacing="16.0" alignment="CENTER_LEFT" style="-fx-background-color: #f6f6f6;">
             <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
 
-            <Label text="Horse Race Database System — Admin">
+            <Label text="Horse Race Database System — Guest">
                 <font><Font size="20"/></font>
             </Label>
             <Pane HBox.hgrow="ALWAYS"/>  <!-- spacer -->
@@ -30,28 +30,24 @@
         <VBox spacing="10" style="-fx-background-color: #fafafa;" prefWidth="240">
             <padding><Insets top="16" right="12" bottom="16" left="12"/></padding>
 
-            <Label text="Admin Actions">
+            <Label text="Guest Actions">
                 <font><Font size="16"/></font>
             </Label>
 
-            <Button text="Add Race + Results"
-                    fx:id="addRaceBtn"
-                    onAction="#openAddRace"
+            <Button text="Browse Horses by Owner"
+                    onAction="#openBrowseHorsesByOwner"
                     maxWidth="Infinity"/>
 
-            <Button text="Delete Owner (Cascade)"
-                    fx:id="deleteOwnerBtn"
-                    onAction="#openDeleteOwner"
+            <Button text="Winning Trainers"
+                    onAction="#openWinningTrainers"
                     maxWidth="Infinity"/>
 
-            <Button text="Move Horse to Stable"
-                    fx:id="moveHorseBtn"
-                    onAction="#openMoveHorse"
+            <Button text="Trainer Winnings"
+                    onAction="#openTrainerWinnings"
                     maxWidth="Infinity"/>
 
-            <Button text="Approve Trainer to Stable"
-                    fx:id="approveTrainerBtn"
-                    onAction="#openApproveTrainer"
+            <Button text="Track Stats"
+                    onAction="#openTrackStats"
                     maxWidth="Infinity"/>
 
             <!-- Optional quick lookups (disable or remove if not used) -->
@@ -68,8 +64,7 @@
 
     <!-- ========== CENTER: Swappable content area ========== -->
     <center>
-        <!-- AdminDashboardController will replace this content with child pages using root.setCenter(...) -->
-        <StackPane fx:id="centerContent">
+        <StackPane>
             <Label text="Select an action on the left to begin." textFill="#777777">
                 <font><Font size="14"/></font>
             </Label>

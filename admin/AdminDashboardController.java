@@ -13,9 +13,9 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
-import java.util.Objects;
 import java.util.ResourceBundle;
 
 public class AdminDashboardController implements Initializable {
@@ -28,7 +28,7 @@ public class AdminDashboardController implements Initializable {
     // (Optional) if you later assign fx:id to the nav buttons, you can reference them:
     @FXML private Button addRaceBtn, deleteOwnerBtn, moveHorseBtn, approveTrainerBtn;
 
-    private static final String VIEW_BASE = "/org/example/horse_race_database_system/";
+    private static final String VIEW_BASE = "org/example/horse_race_database_system/";
     private static final String ADD_RACE_FXML        = VIEW_BASE + "add_race.fxml";
     private static final String DELETE_OWNER_FXML    = VIEW_BASE + "delete_owner.fxml";
     private static final String MOVE_HORSE_FXML      = VIEW_BASE + "move_horse.fxml";
@@ -81,7 +81,8 @@ public class AdminDashboardController implements Initializable {
 
     private void loadIntoCenter(String fxmlPath, String humanName) {
         try {
-            Node content = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlPath)));
+            URL url = new File(fxmlPath).toURI().toURL();
+            Node content = FXMLLoader.load(url);
             // Replace the center of the BorderPane (not just the StackPane placeholder)
             root.setCenter(content);
             setStatus(humanName + " opened.");
@@ -98,7 +99,8 @@ public class AdminDashboardController implements Initializable {
                 error("Navigation error", "Stage not available.");
                 return;
             }
-            Parent view = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(LOGIN_FXML)));
+            URL url = new File(LOGIN_FXML).toURI().toURL();
+            Parent view = FXMLLoader.load(url);
             stage.setScene(new Scene(view));
             stage.centerOnScreen();
         } catch (IOException e) {
